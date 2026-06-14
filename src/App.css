@@ -1,0 +1,168 @@
+/* Reset basique */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fond sombre global */
+.app-container {
+  background-color: #1a252f;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Conteneur principal de la liste */
+.todo-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+/* En-tête */
+.header {
+  background-color: #26c281;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  position: relative;
+  z-index: 10;
+}
+
+.header h1 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.edit-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.edit-btn:hover {
+  transform: scale(1.1);
+}
+
+/* --- NOUVEAU : Zone d'ajout de tâche --- */
+.add-todo-container {
+  display: flex;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #eeeeee;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.add-todo-container input {
+  flex-grow: 1;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.add-todo-container input:focus {
+  border-color: #26c281;
+}
+
+.add-btn {
+  margin-left: 10px;
+  padding: 10px 15px;
+  background-color: #26c281;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-btn:hover {
+  background-color: #1e9d68;
+}
+
+/* --- Fin de la zone d'ajout --- */
+
+/* Éléments de la liste */
+.todo-item {
+  position: relative;
+  padding: 20px 40px;
+  text-align: center;
+  cursor: pointer;
+  color: #555;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-bottom: 1px solid #f5f5f5;
+  background-color: #ffffff;
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+.todo-item:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #a0a0a0;
+}
+
+/* Animation corbeille */
+.delete-btn {
+  position: absolute;
+  left: -50px;
+  top: 0;
+  bottom: 0;
+  width: 50px;
+  background-color: #e74c3c;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: left 0.3s ease;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+.todo-item:hover .delete-btn {
+  left: 0;
+}
+
+.todo-text {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.todo-item:hover .todo-text {
+  transform: translateX(10px);
+}
+
+/* Message liste vide */
+.empty-message {
+  padding: 30px;
+  text-align: center;
+  color: #999;
+  font-style: italic;
+}
